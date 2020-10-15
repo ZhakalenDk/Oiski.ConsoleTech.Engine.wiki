@@ -16,4 +16,7 @@ Otherwise most aspects are open for custom modifications.
 `OiskiEngine` comes with a set of controls and predefined functionality, which should make it ready to go.
 To see all it's features please refer to the appropiate pages for each specific feature.
 
+### Note
+The `Oiski.ConsoleTech`library is part of the `Oiski` namespace collection.
+
 If you need any help or anything of the sorts, please feel free to contact me.
