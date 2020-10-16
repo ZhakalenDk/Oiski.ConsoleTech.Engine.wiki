@@ -5,7 +5,7 @@ Here you will find example on how to use the `OiskiEngine` and its features.\
 **Note:** _I assume that you know how to download and reference a DLL file to Visual Studio or whatever IDE you're using._ 
 
 ## Table of Contents
-- [Simple Menu System](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/_new#simple-menu-system)
+- [Simple Menu System](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials#simple-menu-system)
   - [Setup](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/_new#setup)
   - [Step 1 - Defining The Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/_new#step-1---defining-the-menu)
 
