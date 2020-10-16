@@ -9,9 +9,9 @@ Here you will find example on how to use the [OiskiEngine](https://github.com/Zh
   - [Setup](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials#setup)
   - [Step 1 - Setting Up the Engine](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials#step-1---setting-up-the-engine)
   - [Step 2 - Defining The Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials#step-2---defining-the-menu)
-  - [Step 3 - Main Menu]()
-  - [Step 4 - Text Menu]()
-  - [Step 5 - Test Application]()
+  - [Step 3 - Main Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials#step-3---main-menu)
+  - [Step 4 - Text Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials#step-4---text-menu)
+  - [Step 5 - Test Application](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials#step-5---Test-Application)
 
 ## Simple Menu System
 ### Setup
@@ -313,7 +313,7 @@ static void Main()
 If you run the application now, you should be able to navigate the the `Text Menu`, which should look like this:
 ![OiskiEngine_SimpleMenu_Tutorial_2](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/blob/Tutorials/Simple_Menu/Tutorial_Images/OiskiEngine_SimpleMenu_Tutorial_2.JPG)
 
-### Step 5 - Result
+### Step 5 - Test Application
 You can now test the application.
 If it works you should be able to press enter on the [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField) and type something into it and press enter again to stop typing.
 If everything works as intended you should find a file at `bin\Debug\netcoreapp3.1\SimpleMenu.txt`, which you can find if you navigate to your project folder on your computer.
