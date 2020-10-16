@@ -42,8 +42,8 @@ static void Main(string[] args)
 Now we're ready to build our menues.
 
 ### Step 2 - Defining the Menues
-The Engine features several types of `Controls` we can utilize when building our basic menu system
-We will use the following `Controls`:
+The Engine features several types of [Controls](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) we can utilize when building our basic menu system
+We will use the following [Controls](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control):
 - [Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Menu)
 - [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label)
 - [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option)
@@ -51,10 +51,10 @@ We will use the following `Controls`:
 
 We'll begin with defining which menues we want to use.
 I'm going to write two menues I can switch between.
-The fist menu (_main menu_) will only consist of [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) `Controls` and a [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) as header.
-The second menu will consist of two [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField) `Controls`, a [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) as header, and an [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) `Control` for going back to our _main menu_.
+The fist menu (_main menu_) will only consist of [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) [Controls](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) and a [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) as header.
+The second menu will consist of two [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField) [Controls](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control), a [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) as header, and an [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) for going back to our _main menu_.
 
-First I will initialize my two [Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Menu) `Controls` as static global readonly variables as so:
+First I will initialize my two [Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Menu) [Controls](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) as static global readonly variables as so:
 ```cs
 static readonly Menu main = new Menu();
 static readonly Menu textMenu = new Menu();
@@ -70,35 +70,35 @@ public static void CreateMainMenu()
 }
 ```
 
-The first `Control` we will initialize is the [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) `Control`.
+The first [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) we will initialize is the [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control).
 The constructor allows for 3 paremeters
 1. **Text**
 2. **Positon**
 3. **Whether or not the program should attach it to directly to the engine**
 
 I will set the text to be `Oiski's Text Writer`.
-The position for the `Control` on the x-axis should be set to the lenght of the [Labels](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) text subtracted from half the width of the console window.
-We do this to center the [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) `Control`.
-And because I don't want the `Control` to be attached directly to the engine (_We want it to be attached to our [Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Menu) `Control`_) I will set the last _optional_ parameter to false.
+The position for the [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) on the x-axis should be set to the lenght of the [Labels](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) text subtracted from half the width of the console window.
+We do this to center the [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control).
+And because I don't want the [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) to be attached directly to the engine (_We want it to be attached to our [Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Menu) [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control)_) I will set the last _optional_ parameter to false.
 ```cs
 Label header = new Label("Oiski's Text Writer", _attachToEngine: false);
 header.Position = new Vector2(Console.WindowWidth / 2 - header.Text.Length, 0);
 ```
-The same rule regarding the 3rd parameter goes for all `Controls` that use a [Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Menu) ``
+The same rule regarding the 3rd parameter goes for all [Controls](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) that use a [Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Menu) ``
 Control.
 Now that we have our [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) let's build our buttons.
-We do this by initializing a new instance of the [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) `Control`.
+We do this by initializing a new instance of the [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control).
 This control is rather special, as it derives from [SelectableControl](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/SelectableControl) and can therefore be selected with input from the user.
 I'll begin with the button we want to use for switching our `Text Writer Menu`.
-The [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) `Control` can take 3 paremeters. Like the [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) `Control` these parameters are as follows:
+The [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) can take 3 paremeters. Like the [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) these parameters are as follows:
 1. **Text**
 2. **Positon**
 3. **Whether or not the program should attach it to directly to the engine**
-The text for this `Control` will be `Write To File`.
-I will then set the horizontal position to 25 (_Magical Number_) and the vertical position to be the vertical position of our `header` `Control` plus 6 (_Again Magical Number_).
-When using `Controls` that derive from [SelectableControl](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/SelectableControl) we need to specify, at which `Selectable Index` we want our `Control` to be positioned.
+The text for this [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) will be `Write To File`.
+I will then set the horizontal position to 25 (_Magical Number_) and the vertical position to be the vertical position of our `header` [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) plus 6 (_Again Magical Number_).
+When using [Controls](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) that derive from [SelectableControl](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/SelectableControl) we need to specify, at which `Selectable Index` we want our [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) to be positioned.
 I will therefore set my button to have an index of 0 on both the x- and y-axis.
-The last thing we need to do is tell the `Control` how to behave when it has been selected (_Not Navigated to, when the control is targeted and the enter key is presset_).
+The last thing we need to do is tell the [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) how to behave when it has been selected (_Not Navigated to, when the control is targeted and the enter key is presset_).
 I use a simple `Lambda Expression` to set the `Main Menu` to be hidden and the `Text Writer Menu` to be shown, but you can use whatever comes natural to you.
 The code would look like this:
 ```cs
@@ -183,26 +183,26 @@ Here we will follow the same procedure at previously where we created a `Header`
 Label header = new Label("Oiski's Text Writer", _attachToEngine: false);
 header.Position = new Vector2(Console.WindowWidth / 2 - header.Text.Length, 0);
 ```
-The next `Control` we're gonna initialize is a [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField), which takes in the following parameters when constructing the instance:
+The next [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) we're gonna initialize is a [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField), which takes in the following parameters when constructing the instance:
 1. **Text**
 2. **Position**
-3. **Whether or not to attach the `Control` directly to the [OiskiEngine](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/OiskiEngine)**
+3. **Whether or not to attach the [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) directly to the [OiskiEngine](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/OiskiEngine)**
 
-We already talked about these parameters in the previous step from [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) and [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) `Controls`, so I'm not gonna talk about them again.
-The [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField) `Control` is derived from the [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) `Control`, which makes it inherite from [SelectableControl]().
-This means that we must set the `SelectedIndex` property for this `Control` as well, which I will set to `0,0` as it's the first `Control`, and because I want it to be targeted when the `Text Menu` is shown, I will add the following line as well underneath the constructor call.
+We already talked about these parameters in the previous step from [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) and [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) [Controls](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control), so I'm not gonna talk about them again.
+The [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField) [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) is derived from the [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control), which makes it inherite from [SelectableControl]().
+This means that we must set the `SelectedIndex` property for this [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) as well, which I will set to `0,0` as it's the first [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control), and because I want it to be targeted when the `Text Menu` is shown, I will add the following line as well underneath the constructor call.
 ```cs
 toWriteToFile.BorderStyle(BorderArea.Horizontal, '~');
 ```
 However, before that we must write the construction first.
 I will set the text to `Type Somehting in me!` and the position to be 25 (_Magical Number_) on the horizontal axis.
-On the vertical axis I will set the position to be the positon of the `Header` `Control` plus 6 (_Also a Magical Number_).
+On the vertical axis I will set the position to be the positon of the `Header` [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) plus 6 (_Also a Magical Number_).
 As mentioned above I will set the `SelectionIndex` to `0,0`.
-The key difference between an [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) `Control` and the [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField) `Control` is that, of course, the [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField) supports user input as text.
-However, the `Control` also contains properties that can define how the `Control` should behave when selected.
+The key difference between an [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) and the [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField) [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) is that, of course, the [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField) supports user input as text.
+However, the [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) also contains properties that can define how the [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) should behave when selected.
 We're gonna use `EraseTextOnSelect`, which is gonna do exactly what it says and erase the text that is written in the [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField) upon selection. We're gonna set it to true, as we want the [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField) to be empty when we wanna write in it.
 We're also gonna use `ResetAfterFirstWrite`, which is gonna reset the the `EraseTextOnSelect` property back to false after the first selection.
-The reason we're doing this is because we don't want the `Control` to erase whatever we ourselves typed in.
+The reason we're doing this is because we don't want the [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) to erase whatever we ourselves typed in.
 The code would look somehting like this:
 ```cs
 TextField toWriteToFile = new TextField("Type Somehting in me!", new Vector2(25, header.Position.y + 6), _attachToEngine: false)
@@ -229,7 +229,7 @@ private static void WriteToFile(SelectableControl _control)
     }
 }
 ```
-Just know that the [SelectableControl]() that is parsed in as parameter refers to the `Control` that triggers the event.
+Just know that the [SelectableControl]() that is parsed in as parameter refers to the [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) that triggers the event.
 We can now set the `OnSelect` property like this:
 ```cs
 toWriteToFile.OnSelect += WriteToFile;
@@ -250,7 +250,7 @@ Option back_button = new Option("Back", new Vector2(toWriteToFile.Position.x, to
 
 back_button.OnSelect += (s) => { textMenu.Show(false); main.Show(true); };
 ```
-The last thing we need to do is add the `Controls` to the `Text Menu` and set the [Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Menu) as hidden.
+The last thing we need to do is add the [Controls](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control) to the `Text Menu` and set the [Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Menu) as hidden.
 ```cs
 textMenu.Controls.AddControl(header);
 textMenu.Controls.AddControl(toWriteToFile);
