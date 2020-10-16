@@ -195,5 +195,107 @@ This means that we must set the `SelectedIndex` property for this `Control` as w
 toWriteToFile.BorderStyle(BorderArea.Horizontal, '~');
 ```
 However, before that we must write the construction first.
-I will set the text to `Type Somehting in me!` a
-As mentioned I will set the `SelectionIndex` to `0,0.`
+I will set the text to `Type Somehting in me!` and the position to be 25 (_Magical Number_) on the horizontal axis.
+On the vertical axis I will set the position to be the positon of the `Header` `Control` plus 6 (_Also a Magical Number_).
+As mentioned above I will set the `SelectionIndex` to `0,0`.
+The key difference between an [Option]() `Control` and the [TextField]() `Control` is that, of course, the [TextField]() supports user input as text.
+However, the `Control` also contains properties that can define how the `Control` should behave when selected.
+We're gonna use `EraseTextOnSelect`, which is gonna do exactly what it says and erase the text that is written in the [TextField]() upon selection. We're gonna set it to true, as we want the [TextField]() to be empty when we wanna write in it.
+We're also gonna use `ResetAfterFirstWrite`, which is gonna reset the the `EraseTextOnSelect` property back to false after the first selection.
+The reason we're doing this is because we don't want the `Control` to erase whatever we ourselves typed in.
+The code would look somehting like this:
+```cs
+TextField toWriteToFile = new TextField("Type Somehting in me!", new Vector2(25, header.Position.y + 6), _attachToEngine: false)
+{
+    SelectedIndex = new Vector2(0, 0),
+    EraseTextOnSelect = true,
+    ResetAfterFirstWrite = true             
+};
+```
+Now we're gonna implemented the actual magic that enables us to write to the textfile.
+For this I'm going to write a new static method that takes in a [SelectableControl]() as parameter, to match the event property `OnSelect` from the [TextField]().
+I will not go into how the following code works, as I'm only demonstrating how to use the [OiskiEngine]() but here's the code, which you can copy/paste into your program.
+```cs
+/// <summary>
+/// Write whatever's inside <paramref name="_control"/>.Text to a file
+/// </summary>
+/// <param name="_control"></param>
+private static void WriteToFile(SelectableControl _control)
+{
+    string path = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);  //  Get the directory the application is executing in
+    using ( StreamWriter writer = File.CreateText($"{path}\\SimpleMenu.txt") )
+    {
+        writer.WriteLine(_control.Text);
+    }
+}
+```
+Just know that the [SelectableControl]() that is parsed in as parameter refers to the `Control` that triggers the event.
+We can now set the `OnSelect` property like this:
+```cs
+toWriteToFile.OnSelect += WriteToFile;
+```
+The next line to add would be to set the border style that I mentioned earlier.
+```cs
+toWriteToFile.BorderStyle(BorderArea.Horizontal, '~');
+````
+
+Now we're ready to create the `Back Button` so that we can go back to our `Main Menu`.
+The [Option]() ´Control´ is almost an exact copy of the `Exit Button` form our `Main Menu`, so I'm not gonna go into detail here, as everything has been explained in [step 3]().
+Here's the code, though:
+```cs
+Option back_button = new Option("Back", new Vector2(toWriteToFile.Position.x, toWriteToFile.Position.y + 3), _attachToEngine: false)
+{
+    SelectedIndex = new Vector2(0, 1)
+};
+
+back_button.OnSelect += (s) => { textMenu.Show(false); main.Show(true); };
+```
+The last thing we need to do is add the `Controls` to the `Text Menu` and set the [Menu]() as hidden.
+```cs
+textMenu.Controls.AddControl(header);
+textMenu.Controls.AddControl(toWriteToFile);
+textMenu.Controls.AddControl(back_button);
+textMenu.Show(false);
+```
+
+The entire method should look like this now:
+```cs
+private static void CreateTextMenu()
+{
+    #region Initialize Controls
+
+    #region Header
+    Label header = new Label("Oiski's Text Writer", _attachToEngine: false);
+    header.Position = new Vector2(Console.WindowWidth / 2 - header.Text.Length, 0);
+    #endregion
+
+    #region Write To File Text Field
+    TextField toWriteToFile = new TextField("Type Somehting in me!", new Vector2(25, header.Position.y + 6), _attachToEngine: false)
+    {
+        SelectedIndex = new Vector2(0, 0),
+        EraseTextOnSelect = true,
+        ResetAfterFirstWrite = true
+                
+    };
+    toWriteToFile.OnSelect += WriteToFile;
+    toWriteToFile.BorderStyle(BorderArea.Horizontal, '~');
+    #endregion
+
+    #region Back Button
+    Option back_button = new Option("Back", new Vector2(toWriteToFile.Position.x, toWriteToFile.Position.y + 3), _attachToEngine: false)
+    {
+        SelectedIndex = new Vector2(0, 1)
+    };
+
+    back_button.OnSelect += (s) => { textMenu.Show(false); main.Show(true); };
+    #endregion
+    #endregion
+
+    #region Add Controls to the Main Menu
+    textMenu.Controls.AddControl(header);
+    textMenu.Controls.AddControl(toWriteToFile);
+    textMenu.Controls.AddControl(back_button);
+    textMenu.Show(false);
+    #endregion
+}
+```
