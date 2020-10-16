@@ -7,7 +7,8 @@ Here you will find example on how to use the `OiskiEngine` and its features.\
 ## Table of Contents
 - [Simple Menu System](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials#simple-menu-system)
   - [Setup](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials#setup)
-  - [Step 1 - Defining The Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials#step-1---defining-the-menu)
+  - [Step 1 - Setting Up the Engine]()
+  - [Step 2 - Defining The Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials#step-1---defining-the-menu)
 
 ## Simple Menu System
 ### Setup
@@ -22,7 +23,22 @@ using Oiski.ConsoleTech.Engine;
 ```
 We're gonna build a simple application that can write text from a [TextField]() to a text file.
 
-### Step 1 - Defining the Menu
+### Step 1 - Setting Up the Engine
+Let's set up the engine to behave as we want it to.
+First of all, I want to restrict any input from the user on the horizontal axis of the screen.
+I can to that by defining how the engine should treat that axis.
+After we've locked the x-axis we can set the engine to run.
+THe following code does exactly that:
+```cs
+static void Main(string[] args)
+{
+    OiskiEngine.Input.SetNavigation("Horizontal", false);
+    OiskiEngine.Run();
+}
+```
+Now we're ready to build our menues.
+
+### Step 2 - Defining the Menu
 
 The Engine features several types of `Controls` we can utilize when building our basic menu system
 We will use the following `Controls`:
@@ -33,6 +49,103 @@ We will use the following `Controls`:
 
 We'll begin with defining which menues we want to use.
 I'm going to write two menues I can switch between.
-
 The fist menu (_main menu_) will only consist of [Option]() `Controls` and a [Label]() as header.
-The second menu will consist of two [TextField]() `Controls`, a [Label]() as header and an [Option]() `Control` for going back to our _main menu_
+The second menu will consist of two [TextField]() `Controls`, a [Label]() as header, and an [Option]() `Control` for going back to our _main menu_.
+
+First I will initialize my two [Menu]() `Controls` as static global readonly variables as so:
+```cs
+static readonly Menu main = new Menu();
+static readonly Menu textMenu = new Menu();
+```
+Now we can write the code that creates eah menu.
+We'll begin with our `Main Menu`.
+To make the code more readable I will place all the code to create my `Main Menu` inside a static method called `CreateMainMenu` like this:
+```cs
+public static void CreateMainMenu()
+{
+
+}
+```
+
+The first `Control` we will initialize is the [Label]() `Control`.
+The constructor allows for 3 paremeters
+1. **Text**
+2. **Positon**
+3. **Whether or not the program should attach it to directly to the engine**
+
+I will set the text to be `Oiski's Text Writer`.
+The position for the `Control` on the x-axis should be set to the lenght of the [Labels]() text subtracted from half the width of the console window.
+We do this to center the [Label]() `Control`.
+And because I don't want the `Control` to be attached directly to the engine (_We want it to be attached to our [Menu]() `Control`_) as I want it attached to the [Menu]() `Control` I will set the last _optional_ parameter to false.
+```cs
+Label header = new Label("Oiski's Text Writer", _attachToEngine: false);
+header.Position = new Vector2(Console.WindowWidth / 2 - header.Text.Length, 0);
+```
+The same rule regarding the 3rd parameter goes for all `Controls` that use a [Menu]() ``
+Control.
+Now that we have our [Label]() let's build our buttons.
+We do this by initializing a new instance of the [Option]() `Control`.
+This control is rather special, as it derives from [SelectableControl]() and can therefore be selected with input from the user.
+I'll begin with the button we want to use for switching our `Text Writer Menu`.
+The [Option]() `Control` can take 3 paremeters. Like the [Label]() `Control` these parameters are as follows:
+1. **Text**
+2. **Positon**
+3. **Whether or not the program should attach it to directly to the engine**
+The text for this `Control` will be `Write To File`.
+I will then set the horizontal position to 25 (_Magical Number_) and the vertical position to be the vertical position of our `header` `Control` plus 6 (_Again Magical Number_).
+When using `Controls` that derive from [SelectableControl]() we need to specify, at which `Selectable Index` we want our `Control` to be positioned.
+I will therefore set my button to have an index of 0 on both the x- and y-axis.
+The last thing we need to do is tell the `Control` how to behave when it has been selected (_Not Navigated to, when the control is targeted and the enter key is presset_).
+I use a simple `Lambda Expression` to set the `Main Menu` to be hidden and the `Text Writer Menu` to be shown, but you can use whatever comes natural to you.
+The code would look like this:
+```cs
+Option nextMenu_button = new Option("Write To Text", new Vector2(25, 6), _attachToEngine: false)
+{
+    SelectedIndex = new Vector2(0, 0)
+};
+nextMenu_button.BorderStyle(BorderArea.Horizontal, '~');
+
+nextMenu_button.OnSelect += (s) => { main.Show(false); textMenu.Show(true); };
+```
+
+
+I seperate the initialization code by regions so that they want clutter up (_Altough this will be more visible in the source code_).
+The code would look something like this:
+```cs
+public static void CreateMainMenu()
+{
+    #region Initialize Controls
+
+    #region Header
+    Label header = new Label("Oiski's Text Writer", _attachToEngine: false);
+    header.Position = new Vector2(Console.WindowWidth / 2 - header.Text.Length, 0);
+    #endregion
+
+    #region Next Menu Button
+    Option nextMenu_button = new Option("Write To Text", new Vector2(25, 6), _attachToEngine: false)
+    {
+         SelectedIndex = new Vector2(0, 0)
+    };
+    nextMenu_button.BorderStyle(BorderArea.Horizontal, '~');
+
+    nextMenu_button.OnSelect += (s) => { main.Show(false); textMenu.Show(true); };
+    #endregion
+
+    #region Exit Application Button
+    Option exit_button = new Option("Exit", new Vector2(nextMenu_button.Position.x, nextMenu_button.Position.y + 3), _attachToEngine: false)
+    {
+        SelectedIndex = new Vector2(0, 1)
+    };
+
+    exit_button.OnSelect += (s) => Environment.Exit(0);
+    #endregion
+    #endregion
+
+    #region Add Controls to the Main Menu
+    main.Controls.AddControl(header);
+    main.Controls.AddControl(nextMenu_button);
+    main.Controls.AddControl(exit_button);
+    main.Show(true);
+    #endregion
+}
+```
