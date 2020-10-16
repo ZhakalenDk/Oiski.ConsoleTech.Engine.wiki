@@ -42,7 +42,6 @@ static void Main(string[] args)
 Now we're ready to build our menues.
 
 ### Step 2 - Defining the Menues
-
 The Engine features several types of `Controls` we can utilize when building our basic menu system
 We will use the following `Controls`:
 - [Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Menu)
@@ -169,9 +168,32 @@ static void Main(string[] args)
 {
     OiskiEngine.Input.SetNavigation("Horizontal", false);
     OiskiEngine.Run();
-    CreateMainMenu();
+    CreateMainMenu(); 
 }
 ```
 
 If you run the application at this point, you should see something along the lines of this (_Nevermind the text in the background. My Console is transparent_):\
-![OiskiEngine_SimpleMenu_Tutorial_1](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/blob/Tutorials/Simple_Menu/OiskiEngine_SimpleMenu_Tutorial_1.JPG?raw=true)
+![OiskiEngine_SimpleMenu_Tutorial_1](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/blob/Tutorials/Simple_Menu/Tutorial_Images/OiskiEngine_SimpleMenu_Tutorial_1.JPG)
+
+### Step 4 - Text Menu
+In the `Text Menu` we're gonna do much of the same as when we created our `Main Menu`.
+We'll begin with creating a new static method called `CreateTextMenu`.
+Here we will follow the same procedure at previously where we created a `Header` [Label](). (_For simplicity we just duplicate the one we made for the `Main Menu`_):
+```cs
+Label header = new Label("Oiski's Text Writer", _attachToEngine: false);
+header.Position = new Vector2(Console.WindowWidth / 2 - header.Text.Length, 0);
+```
+The next `Control` we're gonna initialize is a [TextField](), which takes in the following parameters when constructing the instance:
+1. **Text**
+2. **Position**
+3. **Whether or not to attach the `Control` directly to the [OiskiEngine]()**
+
+We already talked about these parameters in the previous step from [Label]() and [Option]() `Controls`, so I'm not gonna talk about them again.
+The [TextField]() `Control` is derived from the [Option]() `Control`, which makes it inherite from [SelectableControl]().
+This means that we must set the `SelectedIndex` property for this `Control` as well, which I will set to `0,0` as it's the first `Control`, and because I want it to be targeted when the `Text Menu` is shown, I will add the following line as well underneath the constructor call.
+```cs
+toWriteToFile.BorderStyle(BorderArea.Horizontal, '~');
+```
+However, before that we must write the construction first.
+I will set the text to `Type Somehting in me!` a
+As mentioned I will set the `SelectionIndex` to `0,0.`
