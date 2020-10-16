@@ -9,6 +9,9 @@ Here you will find example on how to use the [OiskiEngine](https://github.com/Zh
   - [Setup](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials#setup)
   - [Step 1 - Setting Up the Engine](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials#step-1---setting-up-the-engine)
   - [Step 2 - Defining The Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials#step-2---defining-the-menu)
+  - [Step 3 - Main Menu]()
+  - [Step 4 - Text Menu]()
+  - [Step 5 - Test Application]()
 
 ## Simple Menu System
 ### Setup
@@ -38,7 +41,7 @@ static void Main(string[] args)
 ```
 Now we're ready to build our menues.
 
-### Step 2 - Defining the Menu
+### Step 2 - Defining the Menues
 
 The Engine features several types of `Controls` we can utilize when building our basic menu system
 We will use the following `Controls`:
@@ -57,7 +60,8 @@ First I will initialize my two [Menu](https://github.com/ZhakalenDk/Oiski.Consol
 static readonly Menu main = new Menu();
 static readonly Menu textMenu = new Menu();
 ```
-Now we can write the code that creates eah menu.
+### Step 3 - Main Menu
+Now we can write the code that creates each menu.
 We'll begin with our `Main Menu`.
 To make the code more readable I will place all the code to create my `Main Menu` inside a static method called `CreateMainMenu` like this:
 ```cs
@@ -169,5 +173,5 @@ static void Main(string[] args)
 }
 ```
 
-If you run the application at this point, you should see something along the lines of (_Nevermind the text in the background. My Console is transparent_):\
+If you run the application at this point, you should see something along the lines of this (_Nevermind the text in the background. My Console is transparent_):\
 ![OiskiEngine_SimpleMenu_Tutorial_1](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/blob/Tutorials/Simple_Menu/OiskiEngine_SimpleMenu_Tutorial_1.JPG?raw=true)
