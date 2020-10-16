@@ -108,9 +108,18 @@ nextMenu_button.BorderStyle(BorderArea.Horizontal, '~');
 nextMenu_button.OnSelect += (s) => { main.Show(false); textMenu.Show(true); };
 ```
 
+I'll do the same for the `Exit Button`. I will however, set the `SelectedIndex` to `0,1` and the `OnSelected` event will be set to exit the application like so:
+```cs
+Option exit_button = new Option("Exit", new Vector2(nextMenu_button.Position.x, nextMenu_button.Position.y + 3), _attachToEngine: false)
+{
+    SelectedIndex = new Vector2(0, 1)
+};
 
-I seperate the initialization code by regions so that they want clutter up (_Altough this will be more visible in the source code_).
-The code would look something like this:
+exit_button.OnSelect += (s) => Environment.Exit(0);
+```
+
+I seperate the initialization code by regions so that they wont clutter up (_Altough this will be more visible in the source code_).
+The final code Should look something like this:
 ```cs
 public static void CreateMainMenu()
 {
@@ -147,5 +156,15 @@ public static void CreateMainMenu()
     main.Controls.AddControl(exit_button);
     main.Show(true);
     #endregion
+}
+```
+
+Now call the `CreateMainMenu` from Main.
+```cs
+static void Main(string[] args)
+{
+    OiskiEngine.Input.SetNavigation("Horizontal", false);
+    OiskiEngine.Run();
+    CreateMainMenu();
 }
 ```
