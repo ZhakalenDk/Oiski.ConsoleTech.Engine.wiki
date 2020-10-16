@@ -178,18 +178,18 @@ If you run the application at this point, you should see something along the lin
 ### Step 4 - Text Menu
 In the `Text Menu` we're gonna do much of the same as when we created our `Main Menu`.
 We'll begin with creating a new static method called `CreateTextMenu`.
-Here we will follow the same procedure at previously where we created a `Header` [Label](). (_For simplicity we just duplicate the one we made for the `Main Menu`_):
+Here we will follow the same procedure at previously where we created a `Header` [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label). (_For simplicity we just duplicate the one we made for the `Main Menu`_):
 ```cs
 Label header = new Label("Oiski's Text Writer", _attachToEngine: false);
 header.Position = new Vector2(Console.WindowWidth / 2 - header.Text.Length, 0);
 ```
-The next `Control` we're gonna initialize is a [TextField](), which takes in the following parameters when constructing the instance:
+The next `Control` we're gonna initialize is a [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField), which takes in the following parameters when constructing the instance:
 1. **Text**
 2. **Position**
-3. **Whether or not to attach the `Control` directly to the [OiskiEngine]()**
+3. **Whether or not to attach the `Control` directly to the [OiskiEngine](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/OiskiEngine)**
 
-We already talked about these parameters in the previous step from [Label]() and [Option]() `Controls`, so I'm not gonna talk about them again.
-The [TextField]() `Control` is derived from the [Option]() `Control`, which makes it inherite from [SelectableControl]().
+We already talked about these parameters in the previous step from [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) and [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) `Controls`, so I'm not gonna talk about them again.
+The [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField) `Control` is derived from the [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) `Control`, which makes it inherite from [SelectableControl]().
 This means that we must set the `SelectedIndex` property for this `Control` as well, which I will set to `0,0` as it's the first `Control`, and because I want it to be targeted when the `Text Menu` is shown, I will add the following line as well underneath the constructor call.
 ```cs
 toWriteToFile.BorderStyle(BorderArea.Horizontal, '~');
@@ -198,9 +198,9 @@ However, before that we must write the construction first.
 I will set the text to `Type Somehting in me!` and the position to be 25 (_Magical Number_) on the horizontal axis.
 On the vertical axis I will set the position to be the positon of the `Header` `Control` plus 6 (_Also a Magical Number_).
 As mentioned above I will set the `SelectionIndex` to `0,0`.
-The key difference between an [Option]() `Control` and the [TextField]() `Control` is that, of course, the [TextField]() supports user input as text.
+The key difference between an [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) `Control` and the [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField) `Control` is that, of course, the [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField) supports user input as text.
 However, the `Control` also contains properties that can define how the `Control` should behave when selected.
-We're gonna use `EraseTextOnSelect`, which is gonna do exactly what it says and erase the text that is written in the [TextField]() upon selection. We're gonna set it to true, as we want the [TextField]() to be empty when we wanna write in it.
+We're gonna use `EraseTextOnSelect`, which is gonna do exactly what it says and erase the text that is written in the [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField) upon selection. We're gonna set it to true, as we want the [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField) to be empty when we wanna write in it.
 We're also gonna use `ResetAfterFirstWrite`, which is gonna reset the the `EraseTextOnSelect` property back to false after the first selection.
 The reason we're doing this is because we don't want the `Control` to erase whatever we ourselves typed in.
 The code would look somehting like this:
@@ -213,8 +213,8 @@ TextField toWriteToFile = new TextField("Type Somehting in me!", new Vector2(25,
 };
 ```
 Now we're gonna implemented the actual magic that enables us to write to the textfile.
-For this I'm going to write a new static method that takes in a [SelectableControl]() as parameter, to match the event property `OnSelect` from the [TextField]().
-I will not go into how the following code works, as I'm only demonstrating how to use the [OiskiEngine]() but here's the code, which you can copy/paste into your program.
+For this I'm going to write a new static method that takes in a [SelectableControl]() as parameter, to match the event property `OnSelect` from the [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField).
+I will not go into how the following code works, as I'm only demonstrating how to use the [OiskiEngine](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/OiskiEngine) but here's the code, which you can copy/paste into your program.
 ```cs
 /// <summary>
 /// Write whatever's inside <paramref name="_control"/>.Text to a file
@@ -240,7 +240,7 @@ toWriteToFile.BorderStyle(BorderArea.Horizontal, '~');
 ````
 
 Now we're ready to create the `Back Button` so that we can go back to our `Main Menu`.
-The [Option]() ´Control´ is almost an exact copy of the `Exit Button` form our `Main Menu`, so I'm not gonna go into detail here, as everything has been explained in [step 3]().
+The [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) ´Control´ is almost an exact copy of the `Exit Button` form our `Main Menu`, so I'm not gonna go into detail here, as everything has been explained in [step 3]().
 Here's the code, though:
 ```cs
 Option back_button = new Option("Back", new Vector2(toWriteToFile.Position.x, toWriteToFile.Position.y + 3), _attachToEngine: false)
@@ -250,7 +250,7 @@ Option back_button = new Option("Back", new Vector2(toWriteToFile.Position.x, to
 
 back_button.OnSelect += (s) => { textMenu.Show(false); main.Show(true); };
 ```
-The last thing we need to do is add the `Controls` to the `Text Menu` and set the [Menu]() as hidden.
+The last thing we need to do is add the `Controls` to the `Text Menu` and set the [Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Menu) as hidden.
 ```cs
 textMenu.Controls.AddControl(header);
 textMenu.Controls.AddControl(toWriteToFile);
@@ -299,3 +299,22 @@ private static void CreateTextMenu()
     #endregion
 }
 ```
+
+We can now add our `CreateTextField` method to our `Main`, which should look this this now:
+```cs
+static void Main()
+{
+    OiskiEngine.Input.SetNavigation("Horizontal", false);
+    OiskiEngine.Run();
+    CreateMainMenu();
+    CreateTextMenu();
+}
+```
+If you run the application now, you should be able to navigate the the `Text Menu`, which should look like this:
+![OiskiEngine_SimpleMenu_Tutorial_2](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/blob/Tutorials/Simple_Menu/Tutorial_Images/OiskiEngine_SimpleMenu_Tutorial_2.JPG)
+
+### Step 5 - Result
+You can now test the application.
+If it works you should be able to press enter on the [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField) and type something into it and press enter again to stop typing.
+If everything works as intended you should find a file at `bin\Debug\netcoreapp3.1\SimpleMenu.txt`, which you can find if you navigate to your project folder on your computer.
+The file should contain whatever your wrote into the [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField)
