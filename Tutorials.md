@@ -1,14 +1,14 @@
 # Tutorials
 
 Welcome to the tutorial section of the Wiki.\
-Here you will find example on how to use the `OiskiEngine` and its features.\
+Here you will find example on how to use the [OiskiEngine](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/OiskiEngine) and its features.\
 **Note:** _I assume that you know how to download and reference a DLL file to Visual Studio or whatever IDE you're using._ 
 
 ## Table of Contents
 - [Simple Menu System](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials#simple-menu-system)
   - [Setup](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials#setup)
-  - [Step 1 - Setting Up the Engine]()
-  - [Step 2 - Defining The Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials#step-1---defining-the-menu)
+  - [Step 1 - Setting Up the Engine](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials#step-1---setting-up-the-engine)
+  - [Step 2 - Defining The Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials#step-2---defining-the-menu)
 
 ## Simple Menu System
 ### Setup
@@ -17,11 +17,11 @@ Download [OiskiEngine V1.0](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engi
 
 Now that we're using the same library there's only one thign left to do before we can begin writing our system.
 We need ot make sure we're importing the Library.
-The root namespace for the `OiskiEngine` is:
+The root namespace for the [OiskiEngine](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/OiskiEngine) is:
 ```cs
 using Oiski.ConsoleTech.Engine;
 ```
-We're gonna build a simple application that can write text from a [TextField]() to a text file.
+We're gonna build a simple application that can write text from a [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField) to a text file.
 
 ### Step 1 - Setting Up the Engine
 Let's set up the engine to behave as we want it to.
@@ -42,17 +42,17 @@ Now we're ready to build our menues.
 
 The Engine features several types of `Controls` we can utilize when building our basic menu system
 We will use the following `Controls`:
-- [Menu]()
-- [Label]()
-- [Option]()
-- [TextField]()
+- [Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Menu)
+- [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label)
+- [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option)
+- [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField)
 
 We'll begin with defining which menues we want to use.
 I'm going to write two menues I can switch between.
-The fist menu (_main menu_) will only consist of [Option]() `Controls` and a [Label]() as header.
-The second menu will consist of two [TextField]() `Controls`, a [Label]() as header, and an [Option]() `Control` for going back to our _main menu_.
+The fist menu (_main menu_) will only consist of [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) `Controls` and a [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) as header.
+The second menu will consist of two [TextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/TextField) `Controls`, a [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) as header, and an [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) `Control` for going back to our _main menu_.
 
-First I will initialize my two [Menu]() `Controls` as static global readonly variables as so:
+First I will initialize my two [Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Menu) `Controls` as static global readonly variables as so:
 ```cs
 static readonly Menu main = new Menu();
 static readonly Menu textMenu = new Menu();
@@ -67,33 +67,33 @@ public static void CreateMainMenu()
 }
 ```
 
-The first `Control` we will initialize is the [Label]() `Control`.
+The first `Control` we will initialize is the [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) `Control`.
 The constructor allows for 3 paremeters
 1. **Text**
 2. **Positon**
 3. **Whether or not the program should attach it to directly to the engine**
 
 I will set the text to be `Oiski's Text Writer`.
-The position for the `Control` on the x-axis should be set to the lenght of the [Labels]() text subtracted from half the width of the console window.
-We do this to center the [Label]() `Control`.
-And because I don't want the `Control` to be attached directly to the engine (_We want it to be attached to our [Menu]() `Control`_) as I want it attached to the [Menu]() `Control` I will set the last _optional_ parameter to false.
+The position for the `Control` on the x-axis should be set to the lenght of the [Labels](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) text subtracted from half the width of the console window.
+We do this to center the [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) `Control`.
+And because I don't want the `Control` to be attached directly to the engine (_We want it to be attached to our [Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Menu) `Control`_) I will set the last _optional_ parameter to false.
 ```cs
 Label header = new Label("Oiski's Text Writer", _attachToEngine: false);
 header.Position = new Vector2(Console.WindowWidth / 2 - header.Text.Length, 0);
 ```
-The same rule regarding the 3rd parameter goes for all `Controls` that use a [Menu]() ``
+The same rule regarding the 3rd parameter goes for all `Controls` that use a [Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Menu) ``
 Control.
-Now that we have our [Label]() let's build our buttons.
-We do this by initializing a new instance of the [Option]() `Control`.
-This control is rather special, as it derives from [SelectableControl]() and can therefore be selected with input from the user.
+Now that we have our [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) let's build our buttons.
+We do this by initializing a new instance of the [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) `Control`.
+This control is rather special, as it derives from [SelectableControl](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/SelectableControl) and can therefore be selected with input from the user.
 I'll begin with the button we want to use for switching our `Text Writer Menu`.
-The [Option]() `Control` can take 3 paremeters. Like the [Label]() `Control` these parameters are as follows:
+The [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option) `Control` can take 3 paremeters. Like the [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label) `Control` these parameters are as follows:
 1. **Text**
 2. **Positon**
 3. **Whether or not the program should attach it to directly to the engine**
 The text for this `Control` will be `Write To File`.
 I will then set the horizontal position to 25 (_Magical Number_) and the vertical position to be the vertical position of our `header` `Control` plus 6 (_Again Magical Number_).
-When using `Controls` that derive from [SelectableControl]() we need to specify, at which `Selectable Index` we want our `Control` to be positioned.
+When using `Controls` that derive from [SelectableControl](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/SelectableControl) we need to specify, at which `Selectable Index` we want our `Control` to be positioned.
 I will therefore set my button to have an index of 0 on both the x- and y-axis.
 The last thing we need to do is tell the `Control` how to behave when it has been selected (_Not Navigated to, when the control is targeted and the enter key is presset_).
 I use a simple `Lambda Expression` to set the `Main Menu` to be hidden and the `Text Writer Menu` to be shown, but you can use whatever comes natural to you.
@@ -168,3 +168,6 @@ static void Main(string[] args)
     CreateMainMenu();
 }
 ```
+
+If you run the application at this point, you should see something along the lines of (_Nevermind the text in the background. My Console is transparent_):\
+![OiskiEngine_SimpleMenu_Tutorial_1](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/blob/Tutorials/Simple_Menu/OiskiEngine_SimpleMenu_Tutorial_1.JPG?raw=true)
