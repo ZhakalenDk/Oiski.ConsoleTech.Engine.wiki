@@ -23,4 +23,4 @@ public | [Vector2]() | Position | The [Vector2](https://github.com/ZhakalenDk/Oi
 Access | Return Type | Definition | Description |
 ---|---|---|---|
 public | void | SetZIndex(int) | Set the ZIndex for this [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control)
-public | NaN | Control(bool) | 
+public | [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control)| Control(bool) | 
