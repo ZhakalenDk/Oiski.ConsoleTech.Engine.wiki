@@ -1,4 +1,3 @@
-# Label
 ```cs
 namespace Oiski.ConsoleTech.Engine.Controls
 ```
