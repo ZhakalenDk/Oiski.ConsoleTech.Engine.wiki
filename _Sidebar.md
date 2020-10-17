@@ -1,5 +1,6 @@
 # Table of Contents
 - [Home](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki)
+- [Tutorials](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials)
 - **Documentation**
   - **Engine**
     - [OiskiEngine](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/OiskiEngine)
