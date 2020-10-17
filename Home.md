@@ -5,7 +5,7 @@ Oiski's Engine is a multithreaded library written in .NET to suppoert .NET Core 
 The engine itself is build from three modules
 1. **The [OiskiEngine](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/OiskiEngine)**
 2. **The [Renderer](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Renderer)**
-3. **The [Input Controller](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/InputController)**
+3. **The [InputController](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/InputController)**
 
 Each module handles and locks different aspects of the library.\
 Where the [OiskiEngine](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/OiskiEngine) is the combined workforce of the two other modules.
