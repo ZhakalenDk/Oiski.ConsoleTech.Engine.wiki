@@ -1,5 +1,3 @@
-# Tutorials
-
 Welcome to the tutorial section of the Wiki.\
 Here you will find example on how to use the [OiskiEngine](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/OiskiEngine) and its features.\
 **Note:** _I assume that you know how to download and reference a DLL file to Visual Studio or whatever IDE you're using._ 
