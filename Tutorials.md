@@ -14,7 +14,7 @@ Here you will find example on how to use the [OiskiEngine](https://github.com/Zh
 ## Simple Menu System
 ### Setup
 Before we begin writting the menu system you will have to make sure that you have the correct version of the library.\
-Download [OiskiEngine V1.0](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/releases/download/v1.0/OiskiEngine.zip) (_If you want the **source code** for this tutorial you can access it [Here](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/releases/tag/v1.0)_).
+Download [OiskiEngine V1.0](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/releases/download/v1.0/OiskiEngine.zip) (_If you want the **source code** for this tutorial you can access it [Here](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/tree/Tutorials/Simple_Menu)_).
 
 Now that we're using the same library there's only one thign left to do before we can begin writing our system.
 We need ot make sure we're importing the Library.
