@@ -11,12 +11,12 @@ Access | Type | Name | Description
 protected | int | BorderThickness_X | Defines the thickness of the border on the X-axis used to frame the **screenspace**
 protected | int | BorderThickness_Y | Defines the thickness of the border on the Y-axis used to frame the **screenspace**
 public | char[,] | Grid | This is the defined **screenspace**, which includes the border of the rendered **screenspace**.
-public | [RenderConfiguration](v) | Configuration | The configuration for how the [Renderer](v) should behave when rendering the base **screenspace**. This is by default set to have a width and heigth that represents the dimensions of the current `Console` window.
+public | [RenderConfiguration](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/RenderConfiguration) | Configuration | The configuration for how the [Renderer](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Renderer) should behave when rendering the base **screenspace**. This is by default set to have a width and heigth that represents the dimensions of the current `Console` window.
 
 ### Methods
 Access | Return Type | Definition | Description |
 ---|---|---|---|
-public virtual | void | InitRenderer () | This will initiate the [Renderer](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Renderer) and apply the associated [RenderConfiguration](v).
+public virtual | void | InitRenderer () | This will initiate the [Renderer](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Renderer) and apply the associated [RenderConfiguration](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/RenderConfiguration).
 protected virtual | void | InitGrid (int, int) | Initialize the two-dimensional `char` grid
 protected virtual | void | BuildScreenBorder () | Builds the border used to frame the **screenspace**
 public virtual | void | InsertAt ([Vector2](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Vector2), char) | Insert a `char` value in the [Vector2](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Vector2) defined position, which is a zero based index that defines where the insertion should happen
