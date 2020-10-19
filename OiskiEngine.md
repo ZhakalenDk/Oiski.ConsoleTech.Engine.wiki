@@ -8,7 +8,7 @@ public static class OiskiEngine
 ### Properties
 Access | Type | Name | Description
 ---|---|---|---|
-public static | [RenderConfiguration](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/RenderConfiguration) | Configuration | The confiuration that is used to set the how the [Renderer](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Renderer) behaves
+public static | [RenderConfiguration](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/RenderConfiguration) | Configuration | The confiuration that is used to set how the [Renderer](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Renderer) behaves
 public static |  [InputController](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/InputController) | Input | The [OiskiEngines](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/OiskiEngine) [InputController](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/InputController) that will listen and registrer input from an user.
 public static | [ControlCollection](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/ControlCollection) | Controls | Contains all the controls that are attached **directly** to the [OiskiEngine](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/OiskiEngine)
 
