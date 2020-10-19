@@ -7,6 +7,8 @@
         - [ColorableOption]()
         - [ColorableTextField]()
         - [IColorableControl]()
+        - [ColorRenderer]()
+        - [RenderColor]()
   - **Controls**
     - [BorderArea](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/BorderArea)
     - [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control)
