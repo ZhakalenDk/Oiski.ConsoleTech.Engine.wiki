@@ -3,12 +3,12 @@
 - [Tutorials](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Tutorials)
 - **Documentation**
     - **Color**
-        - [ColorableLabel]()
-        - [ColorableOption]()
-        - [ColorableTextField]()
-        - [IColorableControl]()
-        - [ColorRenderer]()
-        - [RenderColor]()
+        - [ColorableLabel](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/ColorableLabel)
+        - [ColorableOption](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/ColorableOption)
+        - [ColorableTextField](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/ColorableTextField)
+        - [ColorRenderer](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/ColorRenderer)
+        - [IColorableControl](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/IColorableControl)
+        - [RenderColor](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/RenderColor)
   - **Controls**
     - [BorderArea](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/BorderArea)
     - [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control)
