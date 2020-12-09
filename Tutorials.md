@@ -29,7 +29,7 @@ Let's set up the engine to behave as we want it to.
 First of all, I want to restrict any input from the user on the horizontal axis of the screen.
 I can to that by defining how the engine should treat that axis.
 After we've locked the x-axis we can set the engine to run.
-THe following code does exactly that:
+The following code does exactly that:
 ```cs
 static void Main(string[] args)
 {
