@@ -10,7 +10,7 @@ Access | Type | Name | Description
 ---|---|---|---|
 public | `char` | this[`int`] | Returns the `char` indexed at the provided `int` index in `Text`
 public | `string` | Text | The text that will be displayed in a listbox
-public | `ValueType` | Value | The value saved with this [ListBoxItem<ValueType>](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/ListBoxItem)
+public | `ValueType` | Value | The value saved with this [ListBoxItem](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/ListBoxItem)
 
 ### Methods
 Access | Return Type | Definition | Description |
