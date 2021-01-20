@@ -2,7 +2,7 @@
 namespace Oiski.ConsoleTech.Engine.Controls
 ```
 ```cs
-public class ColorableLabel : Label, IColorableControl
+public class ListBoxItem<ValueType>
 ```
 
 ### Properties
