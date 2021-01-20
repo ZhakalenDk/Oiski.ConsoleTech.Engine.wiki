@@ -15,7 +15,7 @@ public | `ValueType` | Value | The value saved with this [ListBoxItem<ValueType>
 ### Methods
 Access | Return Type | Definition | Description |
 ---|---|---|---|
-public | `void` | [ListBoxItem](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/ListBoxItem)(`string`, `ValueType`) | Creates a new instance of type `ValueType` where the text and value of the item is set
+public | `void` | [ListBoxItem](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/ListBoxItem)(`string`,`ValueType`) | Creates a new instance of type `ValueType` where the text and value of the item is set
 
 ### Code Example
 Coming Soon...
