@@ -15,6 +15,8 @@
     - [Control](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Control)
     - [ControlCollection](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/ControlCollection)
     - [Label](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Label)
+    - [ListBoxItem](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/ListBoxItem)
+    - [ListBoxItemCollection](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/ListBoxItemCollection)
     - [Menu](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Menu)
     - [Option](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/Option)
     - [SelectableControl](https://github.com/ZhakalenDk/Oiski.ConsoleTech.Engine/wiki/SelectableControl)
