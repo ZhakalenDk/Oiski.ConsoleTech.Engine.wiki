@@ -19,3 +19,4 @@ The `Oiski.ConsoleTech` library is part of the `Oiski` namespace collection.
 
 ### Q&A
 If you need any help or anything of the sorts, please feel free to contact me.
+Mail: Zhakalen@Gmail.com
